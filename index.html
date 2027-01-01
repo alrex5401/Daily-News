@@ -237,8 +237,8 @@ fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status
 (function(){
   const el=$("#sec-tw");
   el.innerHTML=`<div class="sec-head"><h2>台灣資安事件（近 30 天）</h2><span class="count">載入中…</span>
-  <a class="more" href="https://alrex5401.github.io/cybersecurity-news/" target="_blank" rel="noopener">更多 →</a></div>`;
-  fetch("https://alrex5401.github.io/cybersecurity-news/data.json",{cache:"no-cache"})
+  <a class="more" href="https://secnews.angelz13.com/" target="_blank" rel="noopener">更多 →</a></div>`;
+  fetch("https://secnews.angelz13.com/data.json",{cache:"no-cache"})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(d=>{
     const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei"}).format(new Date());
@@ -256,7 +256,7 @@ fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status
       ${x.summary&&x.summary.length>110?'<button class="expand" type="button">展開全文</button>':""}</div></article>`;
     }).join("");
     carousel(el,"台灣資安事件（近 30 天）",cards,list.length,
-      `<a class="more" href="https://alrex5401.github.io/cybersecurity-news/" target="_blank" rel="noopener">更多 →</a>`);
+      `<a class="more" href="https://secnews.angelz13.com/" target="_blank" rel="noopener">更多 →</a>`);
     if(d.dataUpdatedAt){
       const p=document.createElement("p");p.className="note";
       p.textContent="事件資料更新："+new Date(d.dataUpdatedAt).toLocaleString("zh-TW",{timeZone:"Asia/Taipei",hour12:false})+"（台灣時間）；顯示 "+startStr+" 至 "+today+" 揭露事件。";
@@ -265,7 +265,7 @@ fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status
   })
   .catch(()=>{
     el.innerHTML=`<div class="sec-head"><h2>台灣資安事件（近 30 天）</h2>
-    <a class="more" href="https://alrex5401.github.io/cybersecurity-news/" target="_blank" rel="noopener">更多 →</a></div>
+    <a class="more" href="https://secnews.angelz13.com/" target="_blank" rel="noopener">更多 →</a></div>
     <p class="note">事件資料暫時無法取得，請點「更多」到資安事件主網頁查看。</p>`;
   });
 })();
